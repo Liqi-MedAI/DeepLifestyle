@@ -1,0 +1,15 @@
+Revise the meal plan for this user to correct all issues listed below.
+
+User information:
+{user_fields}
+
+Issues to correct:
+{issues}
+
+Current meal plan:
+<<<SOURCE_DIET
+{current_plan}
+SOURCE_DIET
+
+Return the complete revised meal plan.
+{diet_output_requirements}

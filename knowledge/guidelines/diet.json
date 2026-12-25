@@ -1,0 +1,355 @@
+{
+  "source": {
+    "file": "knowledge/scoring/diet.json",
+    "basis": "Full-score conditions"
+  },
+  "profiles": [
+    "healthy_bmi_lt_28",
+    "healthy_bmi_gte_28",
+    "diabetes_bmi_gte_28"
+  ],
+  "constraints": [
+    {
+      "id": "diversity.food_group_count",
+      "metric_key": "food_group_count_per_day",
+      "display_name": "Number of food groups",
+      "operator": ">=",
+      "unit": "count",
+      "scope": "per_day",
+      "target_value": 5
+    },
+    {
+      "id": "diversity.all_main_meals_refined_grains_only",
+      "metric_key": "all_main_meals_refined_grains_only",
+      "display_name": "Whether refined grains are used in all three meals",
+      "operator": "boolean_equals",
+      "unit": "boolean",
+      "scope": "whole_menu",
+      "target_value": false
+    },
+    {
+      "id": "diversity.high_quality_protein_types",
+      "metric_key": "high_quality_protein_types_per_day",
+      "display_name": "Number of high-quality protein sources",
+      "operator": ">=",
+      "unit": "count",
+      "scope": "per_day",
+      "target_value": 3
+    },
+    {
+      "id": "adequacy.vegetable_grams",
+      "metric_key": "vegetable_grams_per_day",
+      "display_name": "Total vegetable weight",
+      "operator": ">=",
+      "unit": "g/day",
+      "scope": "per_day",
+      "variants": [
+        {
+          "profiles": [
+            "healthy_bmi_lt_28",
+            "healthy_bmi_gte_28"
+          ],
+          "target_value": 300
+        },
+        {
+          "profiles": [
+            "diabetes_bmi_gte_28"
+          ],
+          "target_value": 500
+        }
+      ]
+    },
+    {
+      "id": "adequacy.fruit_grams",
+      "metric_key": "fruit_grams_per_day",
+      "display_name": "Total fruit weight",
+      "operator": "between",
+      "unit": "g/day",
+      "scope": "per_day",
+      "variants": [
+        {
+          "profiles": [
+            "healthy_bmi_lt_28",
+            "healthy_bmi_gte_28"
+          ],
+          "min_value": 200,
+          "max_value": 350
+        },
+        {
+          "profiles": [
+            "diabetes_bmi_gte_28"
+          ],
+          "min_value": 100,
+          "max_value": 200
+        }
+      ]
+    },
+    {
+      "id": "adequacy.grain_grams_per_1000kcal",
+      "metric_key": "grain_grams_per_1000kcal",
+      "display_name": "Total grain weight",
+      "operator": "between",
+      "unit": "g/1000 kcal",
+      "scope": "per_1000kcal",
+      "min_value": 100,
+      "max_value": 150
+    },
+    {
+      "id": "adequacy.milk_ml",
+      "metric_key": "milk_ml_per_day",
+      "display_name": "Liquid milk intake",
+      "operator": ">=",
+      "unit": "ml/day",
+      "scope": "per_day",
+      "target_value": 250
+    },
+    {
+      "id": "adequacy.fiber_grams",
+      "metric_key": "fiber_grams_per_day",
+      "display_name": "Total dietary fiber",
+      "operator": ">=",
+      "unit": "g/day",
+      "scope": "per_day",
+      "variants": [
+        {
+          "profiles": [
+            "healthy_bmi_lt_28",
+            "healthy_bmi_gte_28"
+          ],
+          "target_value": 25
+        },
+        {
+          "profiles": [
+            "diabetes_bmi_gte_28"
+          ],
+          "target_value": 30
+        }
+      ]
+    },
+    {
+      "id": "adequacy.vitamin_c_mg",
+      "metric_key": "vitamin_c_mg_per_day",
+      "display_name": "Vitamin C content",
+      "operator": ">=",
+      "unit": "mg/day",
+      "scope": "per_day",
+      "target_value": 100
+    },
+    {
+      "id": "adequacy.calcium_mg",
+      "metric_key": "calcium_mg_per_day",
+      "display_name": "Calcium content",
+      "operator": ">=",
+      "unit": "mg/day",
+      "scope": "per_day",
+      "target_value": 900
+    },
+    {
+      "id": "adequacy.iron_mg",
+      "metric_key": "iron_mg_per_day",
+      "display_name": "Iron content",
+      "operator": "sex_specific_min",
+      "unit": "mg/day",
+      "scope": "per_day",
+      "target_values": {
+        "male": 12,
+        "female": 20
+      }
+    },
+    {
+      "id": "suitability.total_fat_energy_ratio",
+      "metric_key": "total_fat_energy_ratio_percent",
+      "display_name": "Total fat content",
+      "operator": "between",
+      "unit": "% energy",
+      "scope": "per_day",
+      "min_value": 20,
+      "max_value": 30
+    },
+    {
+      "id": "suitability.saturated_fat_energy_ratio",
+      "metric_key": "saturated_fat_energy_ratio_percent",
+      "display_name": "Saturated fat content",
+      "operator": "<=",
+      "unit": "% energy",
+      "scope": "per_day",
+      "target_value": 10
+    },
+    {
+      "id": "suitability.cholesterol_mg",
+      "metric_key": "cholesterol_mg_per_day",
+      "display_name": "Cholesterol content",
+      "operator": "<=",
+      "unit": "mg/day",
+      "scope": "per_day",
+      "target_value": 300
+    },
+    {
+      "id": "suitability.protein_energy_ratio",
+      "metric_key": "protein_energy_ratio_percent",
+      "display_name": "Protein content",
+      "operator": "between",
+      "unit": "% energy",
+      "scope": "per_day",
+      "max_value": 20,
+      "variants": [
+        {
+          "profiles": [
+            "healthy_bmi_lt_28"
+          ],
+          "min_value": 10
+        },
+        {
+          "profiles": [
+            "healthy_bmi_gte_28",
+            "diabetes_bmi_gte_28"
+          ],
+          "min_value": 15
+        }
+      ]
+    },
+    {
+      "id": "suitability.sodium_mg",
+      "metric_key": "sodium_mg_per_day",
+      "display_name": "Sodium content",
+      "operator": "<=",
+      "unit": "mg/day",
+      "scope": "per_day",
+      "target_value": 2000
+    },
+    {
+      "id": "balance.macronutrient_ratio",
+      "metric_keys": [
+        "carbohydrate_energy_ratio_percent",
+        "protein_energy_ratio_percent",
+        "fat_energy_ratio_percent"
+      ],
+      "display_name": "Macronutrient ratio",
+      "operator": "multi_between",
+      "unit": "% energy",
+      "scope": "per_day",
+      "variants": [
+        {
+          "profiles": [
+            "healthy_bmi_lt_28"
+          ],
+          "target_ranges": {
+            "carbohydrate_energy_ratio_percent": {
+              "min_value": 50,
+              "max_value": 65
+            },
+            "protein_energy_ratio_percent": {
+              "min_value": 10,
+              "max_value": 20
+            },
+            "fat_energy_ratio_percent": {
+              "min_value": 20,
+              "max_value": 30
+            }
+          }
+        },
+        {
+          "profiles": [
+            "healthy_bmi_gte_28",
+            "diabetes_bmi_gte_28"
+          ],
+          "target_ranges": {
+            "carbohydrate_energy_ratio_percent": {
+              "min_value": 50,
+              "max_value": 60
+            },
+            "protein_energy_ratio_percent": {
+              "min_value": 15,
+              "max_value": 20
+            },
+            "fat_energy_ratio_percent": {
+              "min_value": 20,
+              "max_value": 30
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "balance.energy_kcal",
+      "metric_key": "energy_kcal_per_day",
+      "display_name": "Daily energy intake range",
+      "operator": "contextual_between",
+      "unit": "kcal/day",
+      "scope": "per_day",
+      "variants": [
+        {
+          "profiles": [
+            "healthy_bmi_lt_28"
+          ],
+          "target_ranges": {
+            "male": {
+              "light": {
+                "min_value": 2100,
+                "max_value": 2250
+              },
+              "moderate": {
+                "min_value": 2450,
+                "max_value": 2600
+              },
+              "heavy": {
+                "min_value": 2800,
+                "max_value": 3000
+              }
+            },
+            "female": {
+              "light": {
+                "min_value": 1750,
+                "max_value": 1800
+              },
+              "moderate": {
+                "min_value": 2050,
+                "max_value": 2100
+              },
+              "heavy": {
+                "min_value": 2350,
+                "max_value": 2400
+              }
+            }
+          }
+        },
+        {
+          "profiles": [
+            "healthy_bmi_gte_28",
+            "diabetes_bmi_gte_28"
+          ],
+          "target_ranges": {
+            "male": {
+              "light": {
+                "min_value": 1500,
+                "max_value": 1750
+              },
+              "moderate": {
+                "min_value": 1700,
+                "max_value": 2000
+              },
+              "heavy": {
+                "min_value": 2000,
+                "max_value": 2200
+              }
+            },
+            "female": {
+              "light": {
+                "min_value": 1200,
+                "max_value": 1400
+              },
+              "moderate": {
+                "min_value": 1400,
+                "max_value": 1600
+              },
+              "heavy": {
+                "min_value": 1600,
+                "max_value": 1800
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

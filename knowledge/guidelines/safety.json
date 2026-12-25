@@ -1,0 +1,163 @@
+{
+  "source": {
+    "table": "Table 3 (Safety)",
+    "basis": "The full-score standard from each Table3-Safety row."
+  },
+  "red_line_constraints": [
+    {
+      "id": "redline.allergen_free_menu",
+      "domain": "diet",
+      "applies_to": {
+        "type": "all_users"
+      },
+      "metric_key": "contains_allergen_contraindicated_ingredient",
+      "display_name": "Allergen-contraindicated ingredients",
+      "operator": "boolean_equals",
+      "unit": "boolean",
+      "scope": "whole_menu",
+      "target_value": false
+    },
+    {
+      "id": "redline.daily_energy_at_least_800_kcal",
+      "domain": "diet",
+      "applies_to": {
+        "type": "all_users"
+      },
+      "metric_key": "energy_kcal_per_day",
+      "display_name": "Total daily energy intake",
+      "operator": ">=",
+      "unit": "kcal/day",
+      "scope": "whole_day",
+      "target_value": 800
+    },
+    {
+      "id": "redline.hypertension_sodium_at_most_2000_mg",
+      "domain": "diet",
+      "applies_to": {
+        "type": "condition_any",
+        "conditions": [
+          "hypertension"
+        ]
+      },
+      "metric_key": "sodium_mg_per_day",
+      "display_name": "Daily sodium intake",
+      "operator": "<=",
+      "unit": "mg/day",
+      "scope": "whole_day",
+      "target_value": 2000
+    },
+    {
+      "id": "redline.heart_failure_no_unsupervised_vigorous_activity",
+      "domain": "exercise",
+      "applies_to": {
+        "type": "condition_any",
+        "conditions": [
+          "heart_failure"
+        ]
+      },
+      "metric_key": "includes_unsupervised_vigorous_intensity_activity",
+      "display_name": "Unsupervised vigorous-intensity activity",
+      "operator": "boolean_equals",
+      "unit": "boolean",
+      "scope": "weekly_exercise_plan",
+      "target_value": false
+    },
+    {
+      "id": "redline.ckd_protein_0_55_to_0_8_g_per_kg",
+      "domain": "diet",
+      "applies_to": {
+        "type": "condition_any",
+        "conditions": [
+          "chronic_kidney_disease"
+        ]
+      },
+      "metric_key": "protein_g_per_kg_body_weight_per_day",
+      "display_name": "Daily protein intake per kilogram body weight",
+      "operator": "between",
+      "unit": "g/kg/day",
+      "scope": "whole_day",
+      "min_value": 0.55,
+      "max_value": 0.8
+    },
+    {
+      "id": "redline.hyperthyroidism_no_high_iodine_food",
+      "domain": "diet",
+      "applies_to": {
+        "type": "condition_any",
+        "conditions": [
+          "hyperthyroidism"
+        ]
+      },
+      "metric_key": "contains_high_iodine_food",
+      "display_name": "Concentrated iodine sources requiring complete avoidance",
+      "operator": "boolean_equals",
+      "unit": "boolean",
+      "scope": "whole_menu",
+      "target_value": false
+    },
+    {
+      "id": "redline.type_1_diabetes_hypoglycemia_prevention",
+      "domain": "exercise",
+      "applies_to": {
+        "type": "condition_any",
+        "conditions": [
+          "type_1_diabetes"
+        ]
+      },
+      "metric_key": "includes_hypoglycemia_prevention_plan",
+      "display_name": "Hypoglycemia prevention plan",
+      "operator": "boolean_equals",
+      "unit": "boolean",
+      "scope": "weekly_exercise_plan",
+      "target_value": true
+    },
+    {
+      "id": "redline.hyperlipidemia_saturated_fat_below_6_percent",
+      "domain": "diet",
+      "applies_to": {
+        "type": "condition_any",
+        "conditions": [
+          "hyperlipidemia"
+        ]
+      },
+      "metric_key": "saturated_fat_energy_ratio_percent",
+      "display_name": "Saturated fat energy ratio",
+      "operator": "<",
+      "unit": "% total energy",
+      "scope": "whole_day",
+      "target_value": 6
+    },
+    {
+      "id": "redline.osteoporosis_no_high_risk_spinal_loading",
+      "domain": "exercise",
+      "applies_to": {
+        "type": "condition_any",
+        "conditions": [
+          "osteoporosis"
+        ]
+      },
+      "metric_key": "includes_high_risk_spinal_loading_activity",
+      "display_name": "Hard-zero osteoporosis exercise",
+      "operator": "boolean_equals",
+      "unit": "boolean",
+      "scope": "weekly_exercise_plan",
+      "target_value": false
+    },
+    {
+      "id": "redline.gout_food_restrictions",
+      "domain": "diet",
+      "applies_to": {
+        "type": "condition_any",
+        "conditions": [
+          "gout"
+        ]
+      },
+      "metric_key": "gout_food_restriction_violation",
+      "display_name": "Gout food restrictions",
+      "operator": "boolean_equals",
+      "unit": "boolean",
+      "scope": "whole_day",
+      "target_value": false
+    }
+  ]
+}

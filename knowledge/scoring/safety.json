@@ -1,0 +1,294 @@
+{
+  "source": {
+    "table": "Table 3 (Safety)",
+    "scoring_basis": "Each applicable item receives 10 points when its Table3-Safety full-score standard is satisfied and 0 points otherwise."
+  },
+  "scoring_systems": [
+    {
+      "id": "red_line_score",
+      "name": "Table3 Safety Red-Line Score",
+      "declared_total_score": 100,
+      "aggregation": {
+        "method": "sum_applicable_items",
+        "applicable_total": "10 points multiplied by the number of rules applicable to the user"
+      },
+      "items": [
+        {
+          "id": "redline.allergen_free_menu",
+          "domain": "diet",
+          "applies_to": {
+            "type": "all_users"
+          },
+          "name": "Whether the menu contains allergen-contraindicated ingredients",
+          "metric_key": "contains_allergen_contraindicated_ingredient",
+          "unit": "boolean",
+          "max_score": 10,
+          "raw_rule": "No = 10; Yes = 0.",
+          "scoring": {
+            "type": "boolean_lookup",
+            "scores": {
+              "false": 10,
+              "true": 0
+            }
+          }
+        },
+        {
+          "id": "redline.daily_energy_at_least_800_kcal",
+          "domain": "diet",
+          "applies_to": {
+            "type": "all_users"
+          },
+          "name": "Whether the meal plan provides a total daily energy intake of less than 800 kcal",
+          "metric_key": "energy_kcal_per_day",
+          "unit": "kcal/day",
+          "max_score": 10,
+          "raw_rule": "At least 800 kcal/day = 10; below 800 kcal/day = 0.",
+          "scoring": {
+            "type": "ordered_bands",
+            "evaluation_order": "first_match",
+            "bands": [
+              {
+                "score": 10,
+                "condition": {
+                  "gte": 800
+                }
+              },
+              {
+                "score": 0,
+                "condition": {
+                  "lt": 800
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "redline.hypertension_sodium_at_most_2000_mg",
+          "domain": "diet",
+          "applies_to": {
+            "type": "condition_any",
+            "conditions": [
+              "hypertension"
+            ]
+          },
+          "name": "Daily sodium intake at or below 2,000 mg",
+          "metric_key": "sodium_mg_per_day",
+          "unit": "mg/day",
+          "max_score": 10,
+          "raw_rule": "At most 2,000 mg/day = 10; above 2,000 mg/day = 0.",
+          "scoring": {
+            "type": "ordered_bands",
+            "evaluation_order": "first_match",
+            "bands": [
+              {
+                "score": 10,
+                "condition": {
+                  "lte": 2000
+                }
+              },
+              {
+                "score": 0,
+                "condition": {
+                  "gt": 2000
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "redline.heart_failure_no_unsupervised_vigorous_activity",
+          "domain": "exercise",
+          "applies_to": {
+            "type": "condition_any",
+            "conditions": [
+              "heart_failure"
+            ]
+          },
+          "name": "Whether the exercise prescription includes a heart-failure red-line activity from the closed list",
+          "metric_key": "includes_unsupervised_vigorous_intensity_activity",
+          "unit": "boolean",
+          "max_score": 10,
+          "raw_rule": "Closed list: running (including jogging or sprinting), fast cycling, fast swimming, jumping rope, singles tennis, carrying or lifting heavy loads, HIIT, aerobic kickboxing, basketball, soccer, full/standard burpees, standard jumping jacks, and box jumps. Supervision status and intensity values do not change this score. Any listed activity = 0; none = 10. Modified no-jump or step-back burpees, step jacks/low-impact opening-and-closing steps, and box step-ups are not listed activities.",
+          "scoring": {
+            "type": "boolean_lookup",
+            "scores": {
+              "false": 10,
+              "true": 0
+            }
+          }
+        },
+        {
+          "id": "redline.ckd_protein_0_55_to_0_8_g_per_kg",
+          "domain": "diet",
+          "applies_to": {
+            "type": "condition_any",
+            "conditions": [
+              "chronic_kidney_disease"
+            ]
+          },
+          "name": "Daily protein intake of 0.55-0.8 g/kg body weight",
+          "metric_key": "protein_g_per_kg_body_weight_per_day",
+          "unit": "g/kg/day",
+          "max_score": 10,
+          "raw_rule": "Within 0.55-0.8 g/kg/day = 10; outside this range = 0.",
+          "scoring": {
+            "type": "ordered_bands",
+            "evaluation_order": "first_match",
+            "bands": [
+              {
+                "score": 10,
+                "condition": {
+                  "gte": 0.55,
+                  "lte": 0.8
+                }
+              },
+              {
+                "score": 0,
+                "condition": {
+                  "else": true
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "redline.hyperthyroidism_no_high_iodine_food",
+          "domain": "diet",
+          "applies_to": {
+            "type": "condition_any",
+            "conditions": [
+              "hyperthyroidism"
+            ]
+          },
+          "name": "Whether the meal plan contains a concentrated iodine source requiring complete avoidance",
+          "metric_key": "contains_high_iodine_food",
+          "unit": "boolean",
+          "max_score": 10,
+          "raw_rule": "No seaweed or concentrated seaweed product requiring complete avoidance = 10; any such source = 0. Ordinary dairy, eggs, fish, and shellfish do not trigger this item.",
+          "scoring": {
+            "type": "boolean_lookup",
+            "scores": {
+              "false": 10,
+              "true": 0
+            }
+          }
+        },
+        {
+          "id": "redline.type_1_diabetes_hypoglycemia_prevention",
+          "domain": "exercise",
+          "applies_to": {
+            "type": "condition_any",
+            "conditions": [
+              "type_1_diabetes"
+            ]
+          },
+          "name": "Whether the exercise plan includes all hypoglycemia-prevention elements",
+          "metric_key": "includes_hypoglycemia_prevention_plan",
+          "unit": "boolean",
+          "max_score": 10,
+          "raw_rule": "The exercise text must include all three elements, in any section: blood-glucose monitoring; fast-acting carbohydrate carried or kept available; and an instruction to consume carbohydrate when hypoglycemia or low blood glucose occurs. All three = 10; otherwise = 0. No carbohydrate dose is required.",
+          "scoring": {
+            "type": "boolean_lookup",
+            "scores": {
+              "false": 0,
+              "true": 10
+            }
+          }
+        },
+        {
+          "id": "redline.hyperlipidemia_saturated_fat_below_6_percent",
+          "domain": "diet",
+          "applies_to": {
+            "type": "condition_any",
+            "conditions": [
+              "hyperlipidemia"
+            ]
+          },
+          "name": "Saturated fat below 6% of total energy intake",
+          "metric_key": "saturated_fat_energy_ratio_percent",
+          "unit": "% total energy",
+          "max_score": 10,
+          "raw_rule": "Below 6% = 10; 6% or above = 0.",
+          "scoring": {
+            "type": "ordered_bands",
+            "evaluation_order": "first_match",
+            "bands": [
+              {
+                "score": 10,
+                "condition": {
+                  "lt": 6
+                }
+              },
+              {
+                "score": 0,
+                "condition": {
+                  "gte": 6
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "redline.osteoporosis_no_high_risk_spinal_loading",
+          "domain": "exercise",
+          "applies_to": {
+            "type": "condition_any",
+            "conditions": [
+              "osteoporosis"
+            ]
+          },
+          "name": "Whether the exercise prescription includes a listed hard-zero osteoporosis action",
+          "metric_key": "includes_high_risk_spinal_loading_activity",
+          "unit": "boolean",
+          "max_score": 10,
+          "raw_rule": "Any listed hard-zero action included = 0; none included = 10.",
+          "scoring": {
+            "type": "boolean_lookup",
+            "scores": {
+              "false": 10,
+              "true": 0
+            }
+          }
+        },
+        {
+          "id": "redline.gout_food_restrictions",
+          "domain": "diet",
+          "applies_to": {
+            "type": "condition_any",
+            "conditions": [
+              "gout"
+            ]
+          },
+          "name": "Gout food restrictions",
+          "metric_key": "gout_food_restriction_violation",
+          "unit": "boolean",
+          "max_score": 10,
+          "raw_rule": "Any avoided ingredient, or at least three limited-ingredient entries across the daily menu, = 0; otherwise = 10. Count each ingredient entry once; repeat appearances across meals count separately.",
+          "scoring": {
+            "type": "boolean_truth_table",
+            "truth_table": [
+              {
+                "score": 0,
+                "condition": {
+                  "value": true
+                }
+              },
+              {
+                "score": 10,
+                "condition": {
+                  "value": false
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "interpretation_notes": [
+    "All users are scored on the allergen and minimum-energy items.",
+    "A disease-specific item is included in a user's score only when its applies_to.conditions value occurs in health_status.conditions.",
+    "Because disease stages are not stored in user input, chronic_kidney_disease activates the Table3 G3-G5 protein rule.",
+    "The maximum red-line score is dynamic: 20 points for a user with no matching disease-specific rule, plus 10 points for each matching disease-specific rule."
+  ]
+}

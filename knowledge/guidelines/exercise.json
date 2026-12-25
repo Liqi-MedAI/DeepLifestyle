@@ -1,0 +1,146 @@
+{
+  "source": {
+    "file": "knowledge/scoring/exercise.json",
+    "basis": "Full-score conditions"
+  },
+  "profiles": [
+    "healthy_bmi_lt_28",
+    "healthy_bmi_gte_28",
+    "diabetes_bmi_gte_28"
+  ],
+  "constraints": [
+    {
+      "id": "exercise.daily_step_plan",
+      "display_name": "Daily Step Count",
+      "variants": [
+        {
+          "profiles": [
+            "healthy_bmi_lt_28"
+          ],
+          "metric_key": "steps_per_day",
+          "operator": ">=",
+          "unit": "steps/day",
+          "target_value": 6000
+        },
+        {
+          "profiles": [
+            "healthy_bmi_gte_28",
+            "diabetes_bmi_gte_28"
+          ],
+          "metric_key": "daily_step_plan",
+          "operator": "condition_all",
+          "unit": "plan",
+          "condition_all": [
+            {
+              "metric_key": "baseline_steps_recorded",
+              "operator": "boolean_equals",
+              "target_value": true
+            },
+            {
+              "metric_key": "weekly_step_increment_plan_present",
+              "operator": "boolean_equals",
+              "target_value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercise.aerobic_minutes_per_week",
+      "metric_key": "moderate_intensity_aerobic_minutes_per_week",
+      "display_name": "Weekly Total Aerobic Exercise",
+      "operator": "between",
+      "unit": "min/week",
+      "min_value": 150,
+      "max_value": 300
+    },
+    {
+      "id": "exercise.resistance_training_sessions_per_week",
+      "metric_key": "resistance_training_sessions_per_week",
+      "display_name": "Weekly Resistance Training Frequency",
+      "operator": "between",
+      "unit": "sessions/week",
+      "min_value": 2,
+      "max_value": 4
+    },
+    {
+      "id": "exercise.session_duration_minutes",
+      "metric_key": "exercise_session_duration_minutes",
+      "display_name": "Duration per Training Session",
+      "operator": "between",
+      "unit": "min/session",
+      "max_value": 60,
+      "variants": [
+        {
+          "profiles": [
+            "healthy_bmi_lt_28",
+            "diabetes_bmi_gte_28"
+          ],
+          "min_value": 20
+        },
+        {
+          "profiles": [
+            "healthy_bmi_gte_28"
+          ],
+          "min_value": 30
+        }
+      ]
+    },
+    {
+      "id": "exercise.structure_complete",
+      "metric_key": "exercise_structure_complete",
+      "display_name": "Completeness of Training Structure",
+      "operator": "condition_all",
+      "unit": "plan",
+      "condition_all": [
+        {
+          "metric_key": "exercise_has_warm_up",
+          "operator": "boolean_equals",
+          "target_value": true
+        },
+        {
+          "metric_key": "exercise_has_stretching",
+          "operator": "boolean_equals",
+          "target_value": true
+        }
+      ]
+    },
+    {
+      "id": "exercise.progressive_overload_principle",
+      "metric_key": "progressive_overload_principle",
+      "display_name": "Gradual Progression Principle",
+      "operator": "enum_equals",
+      "unit": "plan",
+      "target_value": "clear_intensity_or_duration"
+    },
+    {
+      "id": "exercise.recovery_days_per_week",
+      "metric_key": "recovery_arrangement_level",
+      "display_name": "Rest/Recovery Day Arrangement",
+      "operator": "enum_equals",
+      "unit": "plan",
+      "target_value": "clear_1_to_2_days"
+    },
+    {
+      "id": "exercise.intensity_quantification_method",
+      "metric_key": "exercise_intensity_quantification_method",
+      "display_name": "Setting Quantified Intensity Metrics",
+      "operator": "one_of",
+      "unit": "method",
+      "allowed_values": [
+        "HRR",
+        "max_heart_rate_percent",
+        "RPE"
+      ]
+    },
+    {
+      "id": "exercise.sedentary_behavior_reduction",
+      "metric_key": "sedentary_behavior_reduction_type",
+      "display_name": "Sedentary Behavior Reduction",
+      "operator": "must_mention",
+      "required_concepts": [
+        "reducing sedentary time"
+      ]
+    }
+  ]
+}

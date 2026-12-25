@@ -1,0 +1,20 @@
+Revise the {plan_label} for this user to correct all safety issues listed below.
+
+Core user information:
+{user_fields}
+
+Safety issues to correct:
+{safety_issues}
+{exercise_clarification}
+Current {plan_label}:
+<<<{source_marker}
+{current_plan}
+{source_marker}
+
+Return the complete revised {plan_label}.
+{output_requirements}
+
+--- exercise_clarification
+Clarify or complete (exercise-section line numbers):
+{evidence}
+Clarify existing prescriptions first; add or adjust only genuinely missing or noncompliant content.

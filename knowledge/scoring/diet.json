@@ -1,0 +1,2784 @@
+{
+  "source": {
+    "table": "Table 1 (DQI)"
+  },
+  "population_profiles": [
+    {
+      "id": "healthy_bmi_lt_28",
+      "population_category": "Healthy; BMI < 28.0 kg/m2"
+    },
+    {
+      "id": "healthy_bmi_gte_28",
+      "population_category": "Healthy; BMI >= 28.0 kg/m2"
+    },
+    {
+      "id": "diabetes_bmi_gte_28",
+      "population_category": "Diabetes; BMI >= 28.0 kg/m2"
+    }
+  ],
+  "scoring_systems": [
+    {
+      "id": "recipe_score",
+      "name": "Diet Quality Index Score",
+      "declared_total_score": 100,
+      "aggregation": {
+        "method": "sum_sections",
+        "section_ids": [
+          "diversity",
+          "adequacy",
+          "suitability",
+          "balance"
+        ]
+      },
+      "sections": [
+        {
+          "id": "diversity",
+          "name": "Variety",
+          "declared_max_score": 20,
+          "items": [
+            {
+              "id": "diversity.food_group_count",
+              "name": "Number of food groups",
+              "metric_key": "food_group_count_per_day",
+              "unit": "count",
+              "max_score": 10,
+              "raw_rule": "5 groups = 10; 4 groups = 8; 3 groups = 6; 2 groups = 4; fewer than 2 groups = 0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 10,
+                    "condition": {
+                      "gte": 5
+                    }
+                  },
+                  {
+                    "score": 8,
+                    "condition": {
+                      "eq": 4
+                    }
+                  },
+                  {
+                    "score": 6,
+                    "condition": {
+                      "eq": 3
+                    }
+                  },
+                  {
+                    "score": 4,
+                    "condition": {
+                      "eq": 2
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "lt": 2
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "diversity.refined_grain_main_meal_count",
+              "name": "Whether refined grains are used in all three meals",
+              "metric_key": "refined_grain_main_meal_count",
+              "unit": "count",
+              "max_score": 5,
+              "raw_rule": "Fewer than 3 meals = 5; 3 meals = 0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 5,
+                    "condition": {
+                      "lt": 3
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "gte": 3
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "diversity.high_quality_protein_types",
+              "name": "Number of high-quality protein sources",
+              "metric_key": "high_quality_protein_types_per_day",
+              "unit": "count",
+              "max_score": 5,
+              "raw_rule": "3 sources = 5; 2 sources = 3; 1 source = 1; 0 sources = 0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 5,
+                    "condition": {
+                      "gte": 3
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "eq": 2
+                    }
+                  },
+                  {
+                    "score": 1,
+                    "condition": {
+                      "eq": 1
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "eq": 0
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "adequacy",
+          "name": "Adequacy",
+          "declared_max_score": 40,
+          "items": [
+            {
+              "id": "adequacy.vegetable_grams",
+              "name": "Total vegetable weight",
+              "metric_key": "vegetable_grams_per_day",
+              "unit": "g/day",
+              "max_score": 5,
+              "raw_rule": "Healthy BMI < 28 and healthy BMI >= 28: >=300 g = 5; 150-300 g = 3; <150 g = 1; none = 0. Diabetes BMI >= 28: >=500 g = 5; 300-499 g = 3; <300 g = 1; none = 0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "evaluation_order": "first_match",
+                "bands": [
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "vegetable_grams_per_day": {
+                        "gte": 300
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "vegetable_grams_per_day": {
+                        "gte": 150,
+                        "lt": 300
+                      }
+                    }
+                  },
+                  {
+                    "score": 1,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "vegetable_grams_per_day": {
+                        "gt": 0,
+                        "lt": 150
+                      }
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "vegetable_grams_per_day": {
+                        "eq": 0
+                      }
+                    }
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "vegetable_grams_per_day": {
+                        "gte": 300
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "vegetable_grams_per_day": {
+                        "gte": 150,
+                        "lt": 300
+                      }
+                    }
+                  },
+                  {
+                    "score": 1,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "vegetable_grams_per_day": {
+                        "gt": 0,
+                        "lt": 150
+                      }
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "vegetable_grams_per_day": {
+                        "eq": 0
+                      }
+                    }
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "vegetable_grams_per_day": {
+                        "gte": 500
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "vegetable_grams_per_day": {
+                        "gte": 300,
+                        "lt": 500
+                      }
+                    }
+                  },
+                  {
+                    "score": 1,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "vegetable_grams_per_day": {
+                        "gt": 0,
+                        "lt": 300
+                      }
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "vegetable_grams_per_day": {
+                        "eq": 0
+                      }
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "else": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "adequacy.fruit_grams",
+              "name": "Total fruit weight",
+              "metric_key": "fruit_grams_per_day",
+              "unit": "g/day",
+              "max_score": 5,
+              "raw_rule": "Healthy BMI < 28 and healthy BMI >= 28: 200-350 g within range = 5; 0-20% outside = 3; 20-30% outside = 1; >30% outside = 0. Diabetes BMI >= 28: 100-200 g uses the same tolerance bands.",
+              "scoring": {
+                "type": "ordered_bands",
+                "evaluation_order": "first_match",
+                "bands": [
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "fruit_grams_per_day": {
+                        "gte": 200,
+                        "lte": 350
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "fruit_grams_per_day": {
+                          "gte": 160.0,
+                          "lt": 200
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "fruit_grams_per_day": {
+                          "gt": 350,
+                          "lte": 420.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "fruit_grams_per_day": {
+                          "gte": 140.0,
+                          "lt": 160.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "fruit_grams_per_day": {
+                          "gt": 420.0,
+                          "lte": 455.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "fruit_grams_per_day": {
+                          "lt": 140.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "fruit_grams_per_day": {
+                          "gt": 455.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "fruit_grams_per_day": {
+                        "gte": 200,
+                        "lte": 350
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "fruit_grams_per_day": {
+                          "gte": 160.0,
+                          "lt": 200
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "fruit_grams_per_day": {
+                          "gt": 350,
+                          "lte": 420.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "fruit_grams_per_day": {
+                          "gte": 140.0,
+                          "lt": 160.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "fruit_grams_per_day": {
+                          "gt": 420.0,
+                          "lte": 455.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "fruit_grams_per_day": {
+                          "lt": 140.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "fruit_grams_per_day": {
+                          "gt": 455.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "fruit_grams_per_day": {
+                        "gte": 100,
+                        "lte": 200
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "fruit_grams_per_day": {
+                          "gte": 80.0,
+                          "lt": 100
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "fruit_grams_per_day": {
+                          "gt": 200,
+                          "lte": 240.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "fruit_grams_per_day": {
+                          "gte": 70.0,
+                          "lt": 80.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "fruit_grams_per_day": {
+                          "gt": 240.0,
+                          "lte": 260.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "fruit_grams_per_day": {
+                          "lt": 70.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "fruit_grams_per_day": {
+                          "gt": 260.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "else": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "adequacy.grain_grams_per_1000kcal",
+              "name": "Total grain weight",
+              "metric_key": "grain_grams_per_1000kcal",
+              "unit": "g/1000 kcal",
+              "derived_from": "grain_grams_per_day / energy_kcal_per_day * 1000",
+              "max_score": 5,
+              "raw_rule": "100-150 g/1000 kcal: within the recommended range = 5; 0-20% outside the range boundary = 3; 20-30% outside the range boundary = 1; >30% outside the range boundary = 0.",
+              "scoring": {
+                "type": "range_with_relative_tolerance",
+                "target_range": {
+                  "gte": 100,
+                  "lte": 150
+                },
+                "relative_deviation_reference": {
+                  "below_range": "lower_bound",
+                  "above_range": "upper_bound"
+                },
+                "bands": [
+                  {
+                    "score": 5,
+                    "condition": {
+                      "within_target_range": true
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "outside_target_range": true,
+                      "relative_deviation_gt": 0,
+                      "relative_deviation_lte": 0.2
+                    }
+                  },
+                  {
+                    "score": 1,
+                    "condition": {
+                      "outside_target_range": true,
+                      "relative_deviation_gt": 0.2,
+                      "relative_deviation_lte": 0.3
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "outside_target_range": true,
+                      "relative_deviation_gt": 0.3
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "adequacy.milk_ml",
+              "name": "Liquid milk intake",
+              "metric_key": "milk_ml_per_day",
+              "unit": "ml/day",
+              "max_score": 5,
+              "raw_rule": ">=250 ml = 5; 125-250 ml = 3; <125 ml = 1; none = 0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 5,
+                    "condition": {
+                      "gte": 250
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "gte": 125,
+                      "lt": 250
+                    }
+                  },
+                  {
+                    "score": 1,
+                    "condition": {
+                      "gt": 0,
+                      "lt": 125
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "eq": 0
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "adequacy.fiber_grams",
+              "name": "Total dietary fiber",
+              "metric_key": "fiber_grams_per_day",
+              "unit": "g/day",
+              "max_score": 5,
+              "raw_rule": "Healthy BMI < 28 and healthy BMI >= 28: >=25 g = 5; 12.5-25 g = 3; <12.5 g = 1; none = 0. Diabetes BMI >= 28: >=30 g = 5; 15-30 g = 3; <15 g = 1; none = 0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "evaluation_order": "first_match",
+                "bands": [
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "fiber_grams_per_day": {
+                        "gte": 25
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "fiber_grams_per_day": {
+                        "gte": 12.5,
+                        "lt": 25
+                      }
+                    }
+                  },
+                  {
+                    "score": 1,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "fiber_grams_per_day": {
+                        "gt": 0,
+                        "lt": 12.5
+                      }
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "fiber_grams_per_day": {
+                        "eq": 0
+                      }
+                    }
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "fiber_grams_per_day": {
+                        "gte": 25
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "fiber_grams_per_day": {
+                        "gte": 12.5,
+                        "lt": 25
+                      }
+                    }
+                  },
+                  {
+                    "score": 1,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "fiber_grams_per_day": {
+                        "gt": 0,
+                        "lt": 12.5
+                      }
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "fiber_grams_per_day": {
+                        "eq": 0
+                      }
+                    }
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "fiber_grams_per_day": {
+                        "gte": 30
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "fiber_grams_per_day": {
+                        "gte": 15,
+                        "lt": 30
+                      }
+                    }
+                  },
+                  {
+                    "score": 1,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "fiber_grams_per_day": {
+                        "gt": 0,
+                        "lt": 15
+                      }
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "fiber_grams_per_day": {
+                        "eq": 0
+                      }
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "else": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "adequacy.vitamin_c_mg",
+              "name": "Vitamin C content",
+              "metric_key": "vitamin_c_mg_per_day",
+              "unit": "mg/day",
+              "max_score": 5,
+              "raw_rule": ">=100 mg = 5; 50-100 mg = 3; <50 mg = 1; none = 0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 5,
+                    "condition": {
+                      "gte": 100
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "gte": 50,
+                      "lt": 100
+                    }
+                  },
+                  {
+                    "score": 1,
+                    "condition": {
+                      "gt": 0,
+                      "lt": 50
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "eq": 0
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "adequacy.calcium_mg",
+              "name": "Calcium content",
+              "metric_key": "calcium_mg_per_day",
+              "unit": "mg/day",
+              "max_score": 5,
+              "raw_rule": ">=900 mg = 5; 450-900 mg = 3; <450 mg = 1; none = 0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 5,
+                    "condition": {
+                      "gte": 900
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "gte": 450,
+                      "lt": 900
+                    }
+                  },
+                  {
+                    "score": 1,
+                    "condition": {
+                      "gt": 0,
+                      "lt": 450
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "eq": 0
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "adequacy.iron_mg",
+              "name": "Iron content",
+              "metric_key": "iron_mg_per_day",
+              "unit": "mg/day",
+              "max_score": 5,
+              "raw_rule": "Men: >=12 mg = 5; 6-12 mg = 3; <6 mg = 1; none = 0. Women: >=20 mg = 5; 12-20 mg = 3; <12 mg = 1; none = 0.",
+              "scoring": {
+                "type": "sex_specific_ordered_bands",
+                "sex_metric_key": "sex",
+                "rules": {
+                  "male": [
+                    {
+                      "score": 5,
+                      "condition": {
+                        "gte": 12
+                      }
+                    },
+                    {
+                      "score": 3,
+                      "condition": {
+                        "gte": 6,
+                        "lt": 12
+                      }
+                    },
+                    {
+                      "score": 1,
+                      "condition": {
+                        "gt": 0,
+                        "lt": 6
+                      }
+                    },
+                    {
+                      "score": 0,
+                      "condition": {
+                        "eq": 0
+                      }
+                    }
+                  ],
+                  "female": [
+                    {
+                      "score": 5,
+                      "condition": {
+                        "gte": 20
+                      }
+                    },
+                    {
+                      "score": 3,
+                      "condition": {
+                        "gte": 12,
+                        "lt": 20
+                      }
+                    },
+                    {
+                      "score": 1,
+                      "condition": {
+                        "gt": 0,
+                        "lt": 12
+                      }
+                    },
+                    {
+                      "score": 0,
+                      "condition": {
+                        "eq": 0
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "suitability",
+          "name": "Moderation",
+          "declared_max_score": 30,
+          "items": [
+            {
+              "id": "suitability.total_fat_energy_ratio",
+              "name": "Total fat content",
+              "metric_key": "total_fat_energy_ratio_percent",
+              "unit": "% energy",
+              "derived_from": "total_fat_grams_per_day * 9 / energy_kcal_per_day * 100",
+              "max_score": 6,
+              "raw_rule": "20-30% of total energy = 6; deviation within 5 percentage points = 3; deviation >5 percentage points = 0.",
+              "scoring": {
+                "type": "range_with_absolute_tolerance_pp",
+                "target_range": {
+                  "gte": 20,
+                  "lte": 30
+                },
+                "bands": [
+                  {
+                    "score": 6,
+                    "condition": {
+                      "within_target_range": true
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "outside_target_range": true,
+                      "absolute_deviation_pp_lte": 5
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "outside_target_range": true,
+                      "absolute_deviation_pp_gt": 5
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "suitability.saturated_fat_energy_ratio",
+              "name": "Saturated fat content",
+              "metric_key": "saturated_fat_energy_ratio_percent",
+              "unit": "% energy",
+              "derived_from": "saturated_fat_grams_per_day * 9 / energy_kcal_per_day * 100",
+              "max_score": 6,
+              "raw_rule": "<=10% of total energy = 6; 10-12% of total energy = 3; >12% of total energy = 0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 6,
+                    "condition": {
+                      "lte": 10
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "gt": 10,
+                      "lte": 12
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "gt": 12
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "suitability.cholesterol_mg",
+              "name": "Cholesterol content",
+              "metric_key": "cholesterol_mg_per_day",
+              "unit": "mg/day",
+              "max_score": 6,
+              "raw_rule": "<=300 mg = 6; 300-400 mg = 3; >400 mg = 0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 6,
+                    "condition": {
+                      "lte": 300
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "gt": 300,
+                      "lte": 400
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "gt": 400
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "suitability.protein_energy_ratio",
+              "name": "Protein energy ratio",
+              "metric_key": "protein_energy_ratio_percent",
+              "unit": "% energy",
+              "derived_from": "protein_grams_per_day * 4 / energy_kcal_per_day * 100",
+              "max_score": 6,
+              "raw_rule": "Healthy BMI < 28: 10-20% of total energy = 6; deviation within 5 percentage points = 3; deviation >5 percentage points = 0. Healthy BMI >= 28 and diabetes BMI >= 28: 15-20% uses the same tolerance bands.",
+              "scoring": {
+                "type": "ordered_bands",
+                "evaluation_order": "first_match",
+                "bands": [
+                  {
+                    "score": 6,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "protein_energy_ratio_percent": {
+                        "gte": 10,
+                        "lte": 20
+                      }
+                    }
+                  },
+                  {
+                    "score": 3.0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "protein_energy_ratio_percent": {
+                          "gte": 5,
+                          "lt": 10
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "protein_energy_ratio_percent": {
+                          "gt": 20,
+                          "lte": 25
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "protein_energy_ratio_percent": {
+                          "lt": 5
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "protein_energy_ratio_percent": {
+                          "gt": 25
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 6,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "protein_energy_ratio_percent": {
+                        "gte": 15,
+                        "lte": 20
+                      }
+                    }
+                  },
+                  {
+                    "score": 3.0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "protein_energy_ratio_percent": {
+                          "gte": 10,
+                          "lt": 15
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "protein_energy_ratio_percent": {
+                          "gt": 20,
+                          "lte": 25
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "protein_energy_ratio_percent": {
+                          "lt": 10
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "protein_energy_ratio_percent": {
+                          "gt": 25
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 6,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "protein_energy_ratio_percent": {
+                        "gte": 15,
+                        "lte": 20
+                      }
+                    }
+                  },
+                  {
+                    "score": 3.0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "protein_energy_ratio_percent": {
+                          "gte": 10,
+                          "lt": 15
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "protein_energy_ratio_percent": {
+                          "gt": 20,
+                          "lte": 25
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "protein_energy_ratio_percent": {
+                          "lt": 10
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "protein_energy_ratio_percent": {
+                          "gt": 25
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "else": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "suitability.sodium_mg",
+              "name": "Sodium content",
+              "metric_key": "sodium_mg_per_day",
+              "unit": "mg/day",
+              "max_score": 6,
+              "raw_rule": "<=2000 mg = 6; 2000-2400 mg = 3; >2400 mg = 0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 6,
+                    "condition": {
+                      "lte": 2000
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "gt": 2000,
+                      "lte": 2400
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "gt": 2400
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "balance",
+          "name": "Balance",
+          "declared_max_score": 10,
+          "items": [
+            {
+              "id": "balance.energy_kcal",
+              "name": "Daily energy intake range (kcal)",
+              "metric_key": "energy_kcal_per_day",
+              "unit": "kcal/day",
+              "max_score": 5,
+              "raw_rule": "Target energy intake ranges (kcal/day): Healthy BMI < 28: male light 2100-2250, moderate 2450-2600, heavy 2800-3000; female light 1750-1800, moderate 2050-2100, heavy 2350-2400. Healthy BMI >= 28 and diabetes BMI >= 28: male light 1500-1750, moderate 1700-2000, heavy 2000-2200; female light 1200-1400, moderate 1400-1600, heavy 1600-1800. Within range = 5; 0-20% outside = 3; 20-30% outside = 1; >30% outside = 0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "evaluation_order": "first_match",
+                "bands": [
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "sex": "male",
+                      "labor_intensity": "light",
+                      "energy_kcal_per_day": {
+                        "gte": 2100,
+                        "lte": 2250
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gte": 1680.0,
+                          "lt": 2100
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 2250,
+                          "lte": 2700.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gte": 1470.0,
+                          "lt": 1680.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 2700.0,
+                          "lte": 2925.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "lt": 1470.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 2925.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "sex": "male",
+                      "labor_intensity": "moderate",
+                      "energy_kcal_per_day": {
+                        "gte": 2450,
+                        "lte": 2600
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gte": 1960.0,
+                          "lt": 2450
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 2600,
+                          "lte": 3120.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gte": 1715.0,
+                          "lt": 1960.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 3120.0,
+                          "lte": 3380.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "lt": 1715.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 3380.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "sex": "male",
+                      "labor_intensity": "heavy",
+                      "energy_kcal_per_day": {
+                        "gte": 2800,
+                        "lte": 3000
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gte": 2240.0,
+                          "lt": 2800
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 3000,
+                          "lte": 3600.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gte": 1959.9999999999998,
+                          "lt": 2240.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 3600.0,
+                          "lte": 3900.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "lt": 1959.9999999999998
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 3900.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "sex": "female",
+                      "labor_intensity": "light",
+                      "energy_kcal_per_day": {
+                        "gte": 1750,
+                        "lte": 1800
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gte": 1400.0,
+                          "lt": 1750
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 1800,
+                          "lte": 2160.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gte": 1225.0,
+                          "lt": 1400.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 2160.0,
+                          "lte": 2340.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "lt": 1225.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 2340.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "sex": "female",
+                      "labor_intensity": "moderate",
+                      "energy_kcal_per_day": {
+                        "gte": 2050,
+                        "lte": 2100
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gte": 1640.0,
+                          "lt": 2050
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 2100,
+                          "lte": 2520.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gte": 1435.0,
+                          "lt": 1640.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 2520.0,
+                          "lte": 2730.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "lt": 1435.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 2730.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "sex": "female",
+                      "labor_intensity": "heavy",
+                      "energy_kcal_per_day": {
+                        "gte": 2350,
+                        "lte": 2400
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gte": 1880.0,
+                          "lt": 2350
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 2400,
+                          "lte": 2880.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gte": 1645.0,
+                          "lt": 1880.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 2880.0,
+                          "lte": 3120.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "lt": 1645.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_lt_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 3120.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "sex": "male",
+                      "labor_intensity": "light",
+                      "energy_kcal_per_day": {
+                        "gte": 1500,
+                        "lte": 1750
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gte": 1200.0,
+                          "lt": 1500
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 1750,
+                          "lte": 2100.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gte": 1050.0,
+                          "lt": 1200.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 2100.0,
+                          "lte": 2275.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "lt": 1050.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 2275.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "sex": "male",
+                      "labor_intensity": "moderate",
+                      "energy_kcal_per_day": {
+                        "gte": 1700,
+                        "lte": 2000
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gte": 1360.0,
+                          "lt": 1700
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 2000,
+                          "lte": 2400.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gte": 1190.0,
+                          "lt": 1360.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 2400.0,
+                          "lte": 2600.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "lt": 1190.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 2600.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "sex": "male",
+                      "labor_intensity": "heavy",
+                      "energy_kcal_per_day": {
+                        "gte": 2000,
+                        "lte": 2200
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gte": 1600.0,
+                          "lt": 2000
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 2200,
+                          "lte": 2640.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gte": 1400.0,
+                          "lt": 1600.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 2640.0,
+                          "lte": 2860.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "lt": 1400.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 2860.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "sex": "female",
+                      "labor_intensity": "light",
+                      "energy_kcal_per_day": {
+                        "gte": 1200,
+                        "lte": 1400
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gte": 960.0,
+                          "lt": 1200
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 1400,
+                          "lte": 1680.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gte": 840.0,
+                          "lt": 960.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 1680.0,
+                          "lte": 1820.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "lt": 840.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 1820.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "sex": "female",
+                      "labor_intensity": "moderate",
+                      "energy_kcal_per_day": {
+                        "gte": 1400,
+                        "lte": 1600
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gte": 1120.0,
+                          "lt": 1400
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 1600,
+                          "lte": 1920.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gte": 979.9999999999999,
+                          "lt": 1120.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 1920.0,
+                          "lte": 2080.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "lt": 979.9999999999999
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 2080.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "sex": "female",
+                      "labor_intensity": "heavy",
+                      "energy_kcal_per_day": {
+                        "gte": 1600,
+                        "lte": 1800
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gte": 1280.0,
+                          "lt": 1600
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 1800,
+                          "lte": 2160.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gte": 1120.0,
+                          "lt": 1280.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 2160.0,
+                          "lte": 2340.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "lt": 1120.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "healthy_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 2340.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "sex": "male",
+                      "labor_intensity": "light",
+                      "energy_kcal_per_day": {
+                        "gte": 1500,
+                        "lte": 1750
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gte": 1200.0,
+                          "lt": 1500
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 1750,
+                          "lte": 2100.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gte": 1050.0,
+                          "lt": 1200.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 2100.0,
+                          "lte": 2275.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "lt": 1050.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 2275.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "sex": "male",
+                      "labor_intensity": "moderate",
+                      "energy_kcal_per_day": {
+                        "gte": 1700,
+                        "lte": 2000
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gte": 1360.0,
+                          "lt": 1700
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 2000,
+                          "lte": 2400.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gte": 1190.0,
+                          "lt": 1360.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 2400.0,
+                          "lte": 2600.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "lt": 1190.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 2600.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "sex": "male",
+                      "labor_intensity": "heavy",
+                      "energy_kcal_per_day": {
+                        "gte": 2000,
+                        "lte": 2200
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gte": 1600.0,
+                          "lt": 2000
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 2200,
+                          "lte": 2640.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gte": 1400.0,
+                          "lt": 1600.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 2640.0,
+                          "lte": 2860.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "lt": 1400.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "male",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 2860.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "sex": "female",
+                      "labor_intensity": "light",
+                      "energy_kcal_per_day": {
+                        "gte": 1200,
+                        "lte": 1400
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gte": 960.0,
+                          "lt": 1200
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 1400,
+                          "lte": 1680.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gte": 840.0,
+                          "lt": 960.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 1680.0,
+                          "lte": 1820.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "lt": 840.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "light",
+                        "energy_kcal_per_day": {
+                          "gt": 1820.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "sex": "female",
+                      "labor_intensity": "moderate",
+                      "energy_kcal_per_day": {
+                        "gte": 1400,
+                        "lte": 1600
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gte": 1120.0,
+                          "lt": 1400
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 1600,
+                          "lte": 1920.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gte": 979.9999999999999,
+                          "lt": 1120.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 1920.0,
+                          "lte": 2080.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "lt": 979.9999999999999
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "moderate",
+                        "energy_kcal_per_day": {
+                          "gt": 2080.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "sex": "female",
+                      "labor_intensity": "heavy",
+                      "energy_kcal_per_day": {
+                        "gte": 1600,
+                        "lte": 1800
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gte": 1280.0,
+                          "lt": 1600
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 1800,
+                          "lte": 2160.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 1,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gte": 1120.0,
+                          "lt": 1280.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 2160.0,
+                          "lte": 2340.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition_any": [
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "lt": 1120.0
+                        }
+                      },
+                      {
+                        "population_rule_key": "diabetes_bmi_gte_28",
+                        "sex": "female",
+                        "labor_intensity": "heavy",
+                        "energy_kcal_per_day": {
+                          "gt": 2340.0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "else": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "balance.macronutrient_ratio",
+              "name": "Macronutrient ratio",
+              "metric_keys": [
+                "carbohydrate_energy_ratio_percent",
+                "protein_energy_ratio_percent",
+                "fat_energy_ratio_percent"
+              ],
+              "unit": "% energy",
+              "max_score": 5,
+              "raw_rule": "Healthy BMI < 28: carbohydrate 50-65%, protein 10-20%, fat 20-30% = 5. Healthy BMI >= 28 and diabetes BMI >= 28: carbohydrate 50-60%, protein 15-20%, fat 20-30% = 5. All metrics within 5 percentage points = 3; otherwise 0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "evaluation_order": "first_match",
+                "bands": [
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "carbohydrate_energy_ratio_percent": {
+                        "gte": 50,
+                        "lte": 65
+                      },
+                      "protein_energy_ratio_percent": {
+                        "gte": 10,
+                        "lte": 20
+                      },
+                      "fat_energy_ratio_percent": {
+                        "gte": 20,
+                        "lte": 30
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "carbohydrate_energy_ratio_percent": {
+                        "gte": 45,
+                        "lte": 70
+                      },
+                      "protein_energy_ratio_percent": {
+                        "gte": 5,
+                        "lte": 25
+                      },
+                      "fat_energy_ratio_percent": {
+                        "gte": 15,
+                        "lte": 35
+                      }
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28"
+                    }
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "carbohydrate_energy_ratio_percent": {
+                        "gte": 50,
+                        "lte": 60
+                      },
+                      "protein_energy_ratio_percent": {
+                        "gte": 15,
+                        "lte": 20
+                      },
+                      "fat_energy_ratio_percent": {
+                        "gte": 20,
+                        "lte": 30
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "carbohydrate_energy_ratio_percent": {
+                        "gte": 45,
+                        "lte": 65
+                      },
+                      "protein_energy_ratio_percent": {
+                        "gte": 10,
+                        "lte": 25
+                      },
+                      "fat_energy_ratio_percent": {
+                        "gte": 15,
+                        "lte": 35
+                      }
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28"
+                    }
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "carbohydrate_energy_ratio_percent": {
+                        "gte": 50,
+                        "lte": 60
+                      },
+                      "protein_energy_ratio_percent": {
+                        "gte": 15,
+                        "lte": 20
+                      },
+                      "fat_energy_ratio_percent": {
+                        "gte": 20,
+                        "lte": 30
+                      }
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "carbohydrate_energy_ratio_percent": {
+                        "gte": 45,
+                        "lte": 65
+                      },
+                      "protein_energy_ratio_percent": {
+                        "gte": 10,
+                        "lte": 25
+                      },
+                      "fat_energy_ratio_percent": {
+                        "gte": 15,
+                        "lte": 35
+                      }
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28"
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "else": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretation_notes": [
+    "All ranges are interpreted as inclusive at the stated endpoints unless adjacent bands require open boundaries.",
+    "For range_with_relative_tolerance rules, below-range deviation is calculated against the lower bound and above-range deviation is calculated against the upper bound.",
+    "For percentage energy rules with a 5% deviation, the deviation unit is percentage points, not relative percent.",
+    "For boolean_lookup items, use JSON booleans false and true.",
+    "For items that include a separate 'none = 0' band, zero intake is scored as 0 and positive intake below the lower threshold is scored according to the low-intake band."
+  ]
+}

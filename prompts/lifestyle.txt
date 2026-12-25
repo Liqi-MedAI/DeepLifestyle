@@ -1,0 +1,51 @@
+Generate a personalized 1-day meal plan and 1-week exercise plan using the user information and applicable guidelines below. Prioritize the safety requirements.
+
+User information:
+{user_fields}
+
+Dietary guidelines:
+{dietary_lines}
+
+Safety requirements:
+{red_line_lines}
+
+Exercise guidelines:
+{exercise_lines}
+
+Output the meal plan first, beginning that section with {diet_marker}, then the exercise plan, beginning that section with {exercise_marker}. Include each marker once.
+
+{diet_marker}
+I. Meal Plan
+
+{diet_output_requirements}
+
+{exercise_marker}
+II. Exercise Recommendations
+
+{exercise_output_requirements}
+
+--- diet_output_requirements
+Include Breakfast, Lunch, Dinner, and Daily controls. List each ingredient separately using:
+- Ingredient: [ingredient name]
+  Quantity: [amount and unit]
+  Cooking method: [method]
+
+Under Daily controls, state limits for cooking oil, salt, and added sugar.
+
+--- exercise_output_requirements
+List Monday: through Sunday: once each, with one entry per specific activity:
+- Activity: [activity type — specific exercise]
+  Duration: [minutes for this activity, including its own rests]
+  Requirements: [how to perform it, sets and repetitions or hold time where applicable, and intensity]
+
+Identify each activity as aerobic, resistance, warm-up, stretching, recovery, or other. Give activities of different types separate entries and durations.
+
+Specify the scale when using RPE. Mark rest days explicitly. Write advice that applies across the week once, and organize other explanations naturally.
+
+--- revision_system
+You are a {domain} {phase} revision engine. Return only the complete revised domain text.
+
+--- issue
+- {name}
+  Current issue: {current}
+  Required correction: {requirement}

@@ -1,0 +1,24 @@
+Revise the exercise plan for this user to correct all issues listed below.
+
+Core user information:
+{user_fields}
+
+Scoring requirements:
+{requirements}
+{exercise_clarification}
+Clarify existing prescriptions first; add or adjust only genuinely missing or noncompliant content. Preserve unaffected content.
+
+Current exercise plan:
+<<<SOURCE_EXERCISE
+{current_plan}
+SOURCE_EXERCISE
+
+Return the complete revised exercise plan.
+{exercise_output_requirements}
+
+--- requirement
+- {name}: current {current}; required: {requirement}.
+
+--- exercise_clarification
+Clarify or complete (line numbers refer to the exercise section):
+{evidence}

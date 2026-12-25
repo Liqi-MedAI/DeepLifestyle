@@ -1,0 +1,11 @@
+{
+  "default_model": "primary",
+  "models": {
+    "primary": {
+      "protocol": "chat_completions",
+      "model": "",
+      "base_url": "",
+      "api_key_env": ""
+    }
+  }
+}

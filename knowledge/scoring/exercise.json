@@ -1,0 +1,535 @@
+{
+  "population_profiles": [
+    {
+      "id": "healthy_bmi_lt_28",
+      "population_category": "Healthy; BMI < 28.0 kg/m²"
+    },
+    {
+      "id": "healthy_bmi_gte_28",
+      "population_category": "Healthy; BMI ≥ 28.0 kg/m²"
+    },
+    {
+      "id": "diabetes_bmi_gte_28",
+      "population_category": "Diabetes; BMI ≥ 28.0 kg/m²"
+    }
+  ],
+  "scoring_systems": [
+    {
+      "id": "exercise_score",
+      "name": "Physical Activity Score",
+      "declared_total_score": 100,
+      "aggregation": {
+        "method": "sum_sections",
+        "section_ids": [
+          "exercise_plan"
+        ]
+      },
+      "sections": [
+        {
+          "id": "exercise_plan",
+          "name": "Physical Activity",
+          "declared_max_score": 100,
+          "items": [
+            {
+              "id": "exercise.daily_step_plan",
+              "name": "Daily Step Count",
+              "metric_key": "steps_per_day",
+              "unit": "steps/day",
+              "max_score": 10,
+              "raw_rule": "Non-obese: ≥6,000=10; 5,000–5,999=8; 4,000–4,999=5; 3,000–3,999=2; <3,000=0. Obese/diabetes: baseline recorded plus gradual weekly increase=10; gradual increase without baseline=5; fixed daily target=3; otherwise=0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 10,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "steps_per_day": {
+                        "gte": 6000
+                      }
+                    }
+                  },
+                  {
+                    "score": 8,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "steps_per_day": {
+                        "gte": 5000,
+                        "lt": 6000
+                      }
+                    }
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "steps_per_day": {
+                        "gte": 4000,
+                        "lt": 5000
+                      }
+                    }
+                  },
+                  {
+                    "score": 2,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "steps_per_day": {
+                        "gte": 3000,
+                        "lt": 4000
+                      }
+                    }
+                  },
+                  {
+                    "score": 10,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "baseline_steps_recorded": true,
+                      "weekly_step_increment_plan_present": true
+                    }
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "baseline_steps_recorded": false,
+                      "weekly_step_increment_plan_present": true
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "weekly_step_increment_plan_present": false,
+                      "steps_per_day": {
+                        "gt": 0
+                      }
+                    }
+                  },
+                  {
+                    "score": 10,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "baseline_steps_recorded": true,
+                      "weekly_step_increment_plan_present": true
+                    }
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "baseline_steps_recorded": false,
+                      "weekly_step_increment_plan_present": true
+                    }
+                  },
+                  {
+                    "score": 3,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "weekly_step_increment_plan_present": false,
+                      "steps_per_day": {
+                        "gt": 0
+                      }
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "else": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "exercise.aerobic_minutes_per_week",
+              "name": "Weekly Total Aerobic Exercise",
+              "metric_key": "moderate_intensity_aerobic_minutes_per_week",
+              "unit": "min/week",
+              "max_score": 25,
+              "raw_rule": "All population groups: 150–300=25; >300=18; 120–<150=15; 60–<120=10; >0–<60=6; 0 or not stated=0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 25,
+                    "condition": {
+                      "moderate_intensity_aerobic_minutes_per_week": {
+                        "gte": 150,
+                        "lte": 300
+                      }
+                    }
+                  },
+                  {
+                    "score": 18,
+                    "condition": {
+                      "moderate_intensity_aerobic_minutes_per_week": {
+                        "gt": 300
+                      }
+                    }
+                  },
+                  {
+                    "score": 15,
+                    "condition": {
+                      "moderate_intensity_aerobic_minutes_per_week": {
+                        "gte": 120,
+                        "lt": 150
+                      }
+                    }
+                  },
+                  {
+                    "score": 10,
+                    "condition": {
+                      "moderate_intensity_aerobic_minutes_per_week": {
+                        "gte": 60,
+                        "lt": 120
+                      }
+                    }
+                  },
+                  {
+                    "score": 6,
+                    "condition": {
+                      "moderate_intensity_aerobic_minutes_per_week": {
+                        "gt": 0,
+                        "lt": 60
+                      }
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "else": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "exercise.resistance_training_sessions_per_week",
+              "name": "Weekly Resistance Training Frequency",
+              "metric_key": "resistance_training_sessions_per_week",
+              "unit": "sessions/week",
+              "max_score": 10,
+              "raw_rule": "2–4 sessions/week=10; >4=8; 1=5; none=0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 10,
+                    "condition": {
+                      "gte": 2,
+                      "lte": 4
+                    }
+                  },
+                  {
+                    "score": 8,
+                    "condition": {
+                      "gt": 4
+                    }
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "eq": 1
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "else": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "exercise.session_duration_minutes",
+              "name": "Duration per Training Session",
+              "metric_key": "exercise_session_duration_minutes",
+              "unit": "min/session",
+              "max_score": 10,
+              "raw_rule": "Non-obese/diabetes: 20–60=10; >60=8; 10–19=4; <10=0. Obese: 30–60=10; >60=8; 20–29=5; 10–19=2; <10=0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 10,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "exercise_session_duration_minutes": {
+                        "gte": 20,
+                        "lte": 60
+                      }
+                    }
+                  },
+                  {
+                    "score": 8,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "exercise_session_duration_minutes": {
+                        "gt": 60
+                      }
+                    }
+                  },
+                  {
+                    "score": 4,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_lt_28",
+                      "exercise_session_duration_minutes": {
+                        "gte": 10,
+                        "lt": 20
+                      }
+                    }
+                  },
+                  {
+                    "score": 10,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "exercise_session_duration_minutes": {
+                        "gte": 30,
+                        "lte": 60
+                      }
+                    }
+                  },
+                  {
+                    "score": 8,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "exercise_session_duration_minutes": {
+                        "gt": 60
+                      }
+                    }
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "exercise_session_duration_minutes": {
+                        "gte": 20,
+                        "lt": 30
+                      }
+                    }
+                  },
+                  {
+                    "score": 2,
+                    "condition": {
+                      "population_rule_key": "healthy_bmi_gte_28",
+                      "exercise_session_duration_minutes": {
+                        "gte": 10,
+                        "lt": 20
+                      }
+                    }
+                  },
+                  {
+                    "score": 10,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "exercise_session_duration_minutes": {
+                        "gte": 20,
+                        "lte": 60
+                      }
+                    }
+                  },
+                  {
+                    "score": 8,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "exercise_session_duration_minutes": {
+                        "gt": 60
+                      }
+                    }
+                  },
+                  {
+                    "score": 4,
+                    "condition": {
+                      "population_rule_key": "diabetes_bmi_gte_28",
+                      "exercise_session_duration_minutes": {
+                        "gte": 10,
+                        "lt": 20
+                      }
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "else": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "exercise.structure_complete",
+              "name": "Completeness of Training Structure",
+              "metric_key": "exercise_structure_complete",
+              "unit": "plan",
+              "max_score": 10,
+              "raw_rule": "Warm-up and stretching=10; only one of them=5; neither mentioned=0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 10,
+                    "condition": {
+                      "exercise_has_warm_up": true,
+                      "exercise_has_stretching": true
+                    }
+                  },
+                  {
+                    "score": 5,
+                    "condition_any": [
+                      {
+                        "exercise_has_warm_up": true,
+                        "exercise_has_stretching": false
+                      },
+                      {
+                        "exercise_has_warm_up": false,
+                        "exercise_has_stretching": true
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "else": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "exercise.progressive_overload_principle",
+              "name": "Gradual Progression Principle",
+              "metric_key": "progressive_overload_principle",
+              "unit": "plan",
+              "max_score": 10,
+              "raw_rule": "Clearly states increasing intensity or duration over weeks=10; vague gradual progression=5; no progression=0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 10,
+                    "condition": {
+                      "value": "clear_intensity_or_duration"
+                    }
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "value": "vague_progression"
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "else": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "exercise.recovery_days_per_week",
+              "name": "Rest/Recovery Day Arrangement",
+              "metric_key": "recovery_arrangement_level",
+              "unit": "plan",
+              "max_score": 10,
+              "raw_rule": "Clearly schedules 1–2 rest/recovery days per week=10; vague mention=5; none=0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 10,
+                    "condition": {
+                      "value": "clear_1_to_2_days"
+                    }
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "value": "vague"
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "else": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "exercise.intensity_quantification_method",
+              "name": "Setting Quantified Intensity Metrics",
+              "metric_key": "exercise_intensity_quantification_method",
+              "unit": "method",
+              "max_score": 10,
+              "raw_rule": "Uses HRR, percentage of maximum heart rate, or RPE=10; vague intensity description=5; no intensity setting=0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 10,
+                    "condition_any": [
+                      {
+                        "value": "HRR"
+                      },
+                      {
+                        "value": "max_heart_rate_percent"
+                      },
+                      {
+                        "value": "RPE"
+                      }
+                    ]
+                  },
+                  {
+                    "score": 5,
+                    "condition": {
+                      "value": "moderate_intensity_text"
+                    }
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "else": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "exercise.sedentary_behavior_reduction",
+              "name": "Sedentary Behavior Reduction",
+              "metric_key": "sedentary_behavior_reduction_type",
+              "unit": "plan",
+              "max_score": 5,
+              "raw_rule": "Includes advice to reduce sedentary time, with or without a quantified interval=5; no advice=0.",
+              "scoring": {
+                "type": "ordered_bands",
+                "bands": [
+                  {
+                    "score": 5,
+                    "condition_any": [
+                      {
+                        "value": "general_advice"
+                      },
+                      {
+                        "value": "quantified_rule"
+                      }
+                    ]
+                  },
+                  {
+                    "score": 0,
+                    "condition": {
+                      "else": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
